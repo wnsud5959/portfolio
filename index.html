@@ -134,6 +134,15 @@ td .muted { font-size: 14px; }
 .honest p, .honest li { font-size: 15px; }
 hr.sep { border: none; border-top: 1px dashed var(--line); margin: 0; }
 
+/* 실무 경력: 기획·QA 태그는 진하게, 나머지 역할은 기본 칩 */
+.tag.key { background: var(--fg); color: var(--paper); font-weight: 700; }
+.box .co { font-size: 14px; color: var(--sub); margin-top: -4px; }
+ul.roles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+ul.roles li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+ul.roles .k { font-size: 12px; font-weight: 700; line-height: 1.6; text-align: center; border: 1px solid var(--line); border-radius: 4px; color: var(--sub); white-space: nowrap; }
+ul.roles .k.key { border-color: var(--fg); color: var(--fg); }
+.box .links { margin-top: auto; padding-top: 6px; }
+
 /* 원칙 */
 ol.principles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 ol.principles li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); }
@@ -154,6 +163,7 @@ ol.principles p { color: var(--sub); }
   .tbl td { display: block; padding: 2px 0; border: none; white-space: normal; }
   .tbl td.muted { font-size: 14px; }
   .flow { flex-direction: column; }
+  .flow .st { flex-basis: auto; }
   .flow .st + .st { border-left: 1px solid var(--line); border-top: none; }
   .flow .st.me { border: 2px solid var(--fg); }
   .stat b { font-size: 22px; }
@@ -177,6 +187,8 @@ ol.principles p { color: var(--sub); }
   .tldr { margin-top: -24px; }
   .stamp { animation: none; }
   .btn[href]::after { content: "  " attr(href); font-family: var(--mono); font-size: 12px; color: var(--sub); }
+  .box .btn { flex-wrap: wrap; max-width: 100%; border-radius: 8px; }
+  .box .btn[href]::after { flex-basis: 100%; word-break: break-all; }
   .proj-title, .shots, .side figure, .box, .team, .stat, .tldr, .closing, .lesson, .honest, .flow, .kv, ol.principles li, tr, .sec-head { break-inside: avoid; }
   .sec-head, .proj-title, .h4 { break-after: avoid; }
 }
@@ -193,6 +205,7 @@ ol.principles p { color: var(--sub); }
   <nav aria-label="목차">
     <a href="#how">일하는 방식</a>
     <a href="#projects">프로젝트</a>
+    <a href="#career">실무 경력</a>
     <a href="#range">활용 범위</a>
     <a href="#principles">원칙</a>
   </nav>
@@ -308,8 +321,8 @@ ol.principles p { color: var(--sub); }
         <thead><tr><th>정한 것</th><th>내용</th><th>왜</th></tr></thead>
         <tbody>
           <tr><td>오픈 범위</td><td>유료 결제는 약관·법률 확인이 끝날 때까지 열지 않고 무료 코인으로 오픈. 충전 화면과 ‘결제’ 문구도 숨김</td><td class="muted">돈이 오가는 기능은 법적 책임이 크고, 쓸 수 없는 버튼은 이용자를 헷갈리게 한다</td></tr>
-          <tr><td>확인 방식</td><td>“고쳤어요” 보고 대신 배포 뒤 실제 화면을 확인하고 기록</td><td class="muted">첫 QA에서 요청한 수정 13개가 서버에는 하나도 반영돼 있지 않았다</td></tr>
-          <tr><td>오픈 조건</td><td>가짜 접속자를 50명부터 600명까지 늘려 가며 서버가 버티는지 측정</td><td class="muted">사람이 몰렸을 때 끊기면 첫인상이 끝난다</td></tr>
+          <tr><td>QA 확인 방식</td><td>“고쳤어요” 보고 대신 배포 뒤 실제 화면을 확인하고 기록</td><td class="muted">첫 QA에서 요청한 수정 13개가 서버에는 하나도 반영돼 있지 않았다</td></tr>
+          <tr><td>오픈 전 부하 시험</td><td>가짜 접속자를 50명부터 600명까지 늘려 가며 서버가 버티는지 측정</td><td class="muted">사람이 몰렸을 때 끊기면 첫인상이 끝난다</td></tr>
           <tr><td>관리자 안전장치</td><td>위험한 작업은 사유 입력 + 확인 창, 권한이 낮으면 버튼 숨김·IP 가림, 관리자 2단계 인증</td><td class="muted">운영자의 실수 한 번이 이용자 피해로 이어진다</td></tr>
           <tr><td>약속은 기능으로</td><td>개인정보 처리방침에 적은 “기간이 지난 탈퇴 정보 파기”를 오픈 다음 날 자동 기능으로 배포</td><td class="muted">문서에 쓴 약속은 법적 책임이 된다</td></tr>
           <tr><td>저작권</td><td>협업 작가님 상품과 닮은 시안을 반려하고, 3D 제작 첫 단계를 “기존 상품과 형태가 겹치는지 점검”으로 정함</td><td class="muted">AI는 비슷하게 잘 만든다. 베끼지 않았는지는 사람이 본다</td></tr>
@@ -531,10 +544,73 @@ ol.principles p { color: var(--sub); }
   </article>
 </section>
 
-<!-- 3. 활용 범위 -->
+<!-- 3. 실무 경력 -->
+<section id="career">
+  <div class="sec-head">
+    <span class="label">03 · Career</span>
+    <h2>회사에서 직접 맡은 기획과 QA</h2>
+    <p>회사에서 직접 맡았던 실무 프로젝트입니다. 네 프로젝트 모두 기획을 맡았고, 그중 세 개는 QA까지 직접 진행했습니다.</p>
+  </div>
+
+  <div class="flow" aria-label="경력 흐름">
+    <div class="st"><small>일월 인터랙티브</small><b>개발</b></div>
+    <div class="st"><small>파모즈</small><b>PM</b></div>
+    <div class="st"><small>서버키트</small><b>모바일 게임 출시</b></div>
+  </div>
+
+  <div class="grid2">
+    <article class="box">
+      <div class="tags"><span class="tag key">기획</span><span class="tag key">QA</span><span class="tag">출시·운영</span></div>
+      <h3>초초초초밥</h3>
+      <p class="co">모바일 협동 디펜스 게임 · Android / 서버키트</p>
+      <ul class="roles">
+        <li><span class="k key">기획</span><span>게임 전체 콘셉트 기획 및 시스템·레벨 설계, 아트 디렉션 기획 총괄</span></li>
+        <li><span class="k key">QA</span><span>빌드 QA 프로세스 수립 및 검수 진행, 출시 전 안정화 담당</span></li>
+        <li><span class="k">운영</span><span>스토어 등록·소재 제작·유저 커뮤니티 마케팅까지 출시 후 운영 주도</span></li>
+        <li><span class="k">전 구간</span><span>초기 기획부터 출시 및 수익 발생까지 게임 라이프사이클 전 구간 경험</span></li>
+      </ul>
+      <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id=com.labelsoft.ssssushigame&amp;hl=ko" target="_blank" rel="noopener">Google Play ↗</a></div>
+    </article>
+
+    <article class="box">
+      <div class="tags"><span class="tag key">기획</span><span class="tag key">QA</span><span class="tag">출시 대응</span></div>
+      <h3>베고니아 새정원</h3>
+      <p class="co">전시·관람 안내 모바일 앱 / 파모즈</p>
+      <ul class="roles">
+        <li><span class="k key">기획</span><span>앱 서비스 기획 전반(정보구조·화면설계·기능정의서) 담당</span></li>
+        <li><span class="k key">QA</span><span>디바이스별 QA 시나리오 작성 및 검수, 출시 대응</span></li>
+      </ul>
+    </article>
+
+    <article class="box">
+      <div class="tags"><span class="tag key">기획</span><span class="tag key">QA</span><span class="tag">현장 설치</span></div>
+      <h3>경주 서라벌 3면 인터랙티브</h3>
+      <p class="co">오프라인 실감형 체험 콘텐츠 / 파모즈</p>
+      <ul class="roles">
+        <li><span class="k key">기획</span><span>3면 스크린 공간을 활용한 체험형 인터랙티브 게임 기획</span></li>
+        <li><span class="k key">QA</span><span>현장 설치·세팅 및 상시 무인 운영을 전제로 한 안정성 QA 수행</span></li>
+        <li><span class="k key">기획</span><span>불특정 다수 관람객을 대상으로 한 직관적 조작 동선 설계</span></li>
+      </ul>
+      <div class="links"><a class="btn" href="https://www.instagram.com/p/DK_sQPBxmJE/?img_index=5" target="_blank" rel="noopener">현장 레퍼런스 ↗</a></div>
+    </article>
+
+    <article class="box">
+      <div class="tags"><span class="tag key">기획</span><span class="tag">개발 협업</span></div>
+      <h3>비디오몬스터</h3>
+      <p class="co">영상 자동 제작 플랫폼 앱 / 일월 인터랙티브</p>
+      <ul class="roles">
+        <li><span class="k key">기획</span><span>앱 서비스 전체 기획 담당(요구사항 정의 ~ 화면설계 ~ 정책 수립)</span></li>
+        <li><span class="k">협업</span><span>개발 직군 경험을 바탕으로 구현 가능성을 고려한 스펙 확정 및 협업</span></li>
+      </ul>
+      <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id=com.videomonster.videomonster&amp;hl=ko" target="_blank" rel="noopener">Google Play ↗</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- 4. 활용 범위 -->
 <section id="range">
   <div class="sec-head">
-    <span class="label">03 · Coverage</span>
+    <span class="label">04 · Coverage</span>
     <h2>AI로 어디까지 해 봤나</h2>
     <p>기획부터 법무까지, 서비스를 만들고 운영하는 대부분의 단계에서 AI 팀을 썼습니다.</p>
   </div>
@@ -554,10 +630,10 @@ ol.principles p { color: var(--sub); }
   </div>
 </section>
 
-<!-- 4. 원칙 -->
+<!-- 5. 원칙 -->
 <section id="principles">
   <div class="sec-head">
-    <span class="label">04 · Principles</span>
+    <span class="label">05 · Principles</span>
     <h2>AI와 일하는 원칙 5가지</h2>
   </div>
   <ol class="principles">
